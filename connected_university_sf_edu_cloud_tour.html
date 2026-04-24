@@ -1,0 +1,1199 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --cu-gold:#D4A017;--cu-gold-l:#FFF3CC;
+  --sf-blue:#0176D3;--sf-blue-d:#014486;--sf-blue-l:#EAF5FE;--sf-blue-ll:#F0F8FF;
+  --sf-nav:#16325C;--sf-nav2:#0C2347;
+  --sf-bg:#F3F2F2;--sf-white:#fff;
+  --sf-border:#DDDBDA;--sf-border2:#C9C7C5;
+  --sf-text:#181818;--sf-muted:#706E6B;--sf-light:#B0ADAB;
+  --sf-green:#2E844A;--sf-green-l:#EEF8EB;
+  --sf-red:#EA001E;--sf-red-l:#FEE7EA;
+  --sf-orange:#CA8501;--sf-orange-l:#FEF5EC;
+  --sf-purple:#9B59B6;--sf-purple-l:#F5EEFF;--sf-purple-b:#D4A7FF;
+  --sf-teal:#0B827C;--sf-teal-l:#E8F7F6;
+  --agent-bg:linear-gradient(135deg,#1B2A6B 0%,#0176D3 100%);
+  --radius:4px;--radius-lg:8px;
+}
+body{font-family:'Salesforce Sans',Arial,sans-serif;background:var(--sf-bg);font-size:13px;color:var(--sf-text);}
+
+/* ===== SHELL ===== */
+.shell{width:100%;min-height:700px;display:flex;flex-direction:column;border:1px solid #C5C3BF;border-radius:10px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,0.18);}
+
+/* ===== GLOBAL NAV ===== */
+.gnav{background:var(--sf-nav);height:48px;display:flex;align-items:center;padding:0 12px;gap:8px;flex-shrink:0;}
+.gnav-logo{display:flex;align-items:center;gap:6px;margin-right:10px;}
+.gnav-logo-mark{width:30px;height:30px;}
+.gnav-brand{display:flex;flex-direction:column;line-height:1;}
+.gnav-brand-top{color:white;font-size:11px;font-weight:400;letter-spacing:1.5px;text-transform:uppercase;opacity:0.9;}
+.gnav-brand-bot{color:var(--cu-gold);font-size:13px;font-weight:800;letter-spacing:0.5px;text-transform:uppercase;}
+.gnav-search{flex:0 0 260px;background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);border-radius:4px;height:28px;display:flex;align-items:center;padding:0 10px;gap:6px;color:rgba(255,255,255,0.6);font-size:12px;}
+.gnav-icons{display:flex;align-items:center;gap:10px;margin-left:auto;}
+.gnav-icon{color:rgba(255,255,255,0.7);font-size:14px;cursor:pointer;}
+.gnav-avatar{width:30px;height:30px;border-radius:50%;background:var(--sf-blue);border:2px solid rgba(255,255,255,0.3);display:flex;align-items:center;justify-content:center;color:white;font-size:11px;font-weight:700;cursor:pointer;}
+
+/* ===== APP BAR ===== */
+.appbar{background:#F3F2F2;border-bottom:1px solid var(--sf-border);height:38px;display:flex;align-items:stretch;padding:0 12px;gap:2px;flex-shrink:0;}
+.appbar-item{display:flex;align-items:center;padding:0 14px;font-size:13px;color:var(--sf-muted);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;}
+.appbar-item.active{color:var(--sf-blue);border-bottom-color:var(--sf-blue);font-weight:600;background:white;border-radius:4px 4px 0 0;border:1px solid var(--sf-border);border-bottom-color:white;}
+.appbar-item:hover:not(.active){color:var(--sf-text);}
+.appbar-waffle{width:32px;height:32px;display:flex;align-items:center;justify-content:center;margin-right:4px;}
+
+/* ===== SUBHEADER (record path, breadcrumb) ===== */
+.subhdr{background:white;border-bottom:1px solid var(--sf-border);padding:0 16px;display:flex;align-items:center;gap:8px;height:34px;font-size:12px;flex-shrink:0;}
+.breadcrumb{color:var(--sf-blue);cursor:pointer;}
+.breadcrumb-sep{color:var(--sf-light);}
+
+/* ===== CONTENT AREA ===== */
+.content{flex:1;display:flex;overflow:hidden;}
+.main-col{flex:1;overflow-y:auto;padding:14px;}
+.side-col{flex:0 0 300px;border-left:1px solid var(--sf-border);overflow-y:auto;display:flex;flex-direction:column;}
+
+/* ===== RECORD HEADER ===== */
+.rec-hdr{background:white;border:1px solid var(--sf-border);border-radius:var(--radius-lg);padding:14px 16px;margin-bottom:12px;}
+.rec-hdr-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:10px;}
+.rec-avatar{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:700;color:white;flex-shrink:0;}
+.rec-name{font-size:18px;font-weight:700;color:var(--sf-text);line-height:1.2;}
+.rec-sub{font-size:12px;color:var(--sf-muted);margin-top:2px;}
+.rec-highlights{display:flex;gap:0;border-top:1px solid var(--sf-border);padding-top:10px;margin-top:8px;}
+.rec-hl{flex:1;padding-right:14px;border-right:1px solid var(--sf-border);margin-right:14px;}
+.rec-hl:last-child{border-right:none;margin-right:0;}
+.rec-hl label{font-size:10px;color:var(--sf-muted);font-weight:700;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:2px;}
+.rec-hl .v{font-size:13px;font-weight:500;color:var(--sf-text);}
+.rec-hl .v.link{color:var(--sf-blue);cursor:pointer;}
+.rec-hl .v.green{color:var(--sf-green);}
+.rec-hl .v.orange{color:var(--sf-orange);}
+.rec-hl .v.red{color:var(--sf-red);}
+.btn-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;}
+.btn{font-size:12px;padding:5px 13px;border-radius:var(--radius);cursor:pointer;font-weight:600;border:1px solid;white-space:nowrap;}
+.btn-prim{background:var(--sf-blue);color:white;border-color:var(--sf-blue);}
+.btn-prim:hover{background:var(--sf-blue-d);}
+.btn-neut{background:white;color:var(--sf-text);border-color:var(--sf-border2);}
+.btn-neut:hover{background:var(--sf-bg);}
+.btn-suc{background:var(--sf-green);color:white;border-color:var(--sf-green);}
+.btn-sm{font-size:11px;padding:3px 9px;}
+
+/* ===== TABS ===== */
+.tabs{display:flex;border-bottom:1px solid var(--sf-border);margin-bottom:10px;background:white;border-radius:var(--radius-lg) var(--radius-lg) 0 0;border:1px solid var(--sf-border);border-bottom:none;}
+.tab{padding:8px 16px;font-size:13px;cursor:pointer;color:var(--sf-muted);border-bottom:2px solid transparent;white-space:nowrap;}
+.tab.active{color:var(--sf-blue);border-bottom-color:var(--sf-blue);font-weight:600;}
+.tab:hover:not(.active){color:var(--sf-text);}
+.tab-content{background:white;border:1px solid var(--sf-border);border-top:none;border-radius:0 0 var(--radius-lg) var(--radius-lg);padding:12px 14px;}
+
+/* ===== CARDS ===== */
+.card{background:white;border:1px solid var(--sf-border);border-radius:var(--radius-lg);margin-bottom:10px;overflow:hidden;}
+.card-hdr{padding:9px 14px;border-bottom:1px solid var(--sf-border);font-size:13px;font-weight:700;color:var(--sf-text);display:flex;align-items:center;justify-content:space-between;gap:8px;}
+.card-hdr-icon{width:18px;height:18px;border-radius:50%;background:var(--sf-blue-l);display:flex;align-items:center;justify-content:center;font-size:10px;margin-right:4px;}
+.card-body{padding:12px 14px;}
+
+/* ===== BADGE ===== */
+.badge{display:inline-flex;align-items:center;font-size:11px;font-weight:600;padding:2px 8px;border-radius:12px;white-space:nowrap;}
+.badge-blue{background:var(--sf-blue-l);color:var(--sf-blue);}
+.badge-green{background:var(--sf-green-l);color:var(--sf-green);}
+.badge-orange{background:var(--sf-orange-l);color:var(--sf-orange);}
+.badge-red{background:var(--sf-red-l);color:var(--sf-red);}
+.badge-gray{background:#F3F2F2;color:var(--sf-muted);}
+.badge-purple{background:var(--sf-purple-l);color:var(--sf-purple);}
+.badge-teal{background:var(--sf-teal-l);color:var(--sf-teal);}
+.badge-gold{background:var(--cu-gold-l);color:#7A5800;}
+
+/* ===== TABLE ===== */
+.sf-table{width:100%;border-collapse:collapse;font-size:12px;}
+.sf-table th{background:#F3F2F2;padding:6px 10px;text-align:left;font-weight:700;color:var(--sf-muted);font-size:11px;text-transform:uppercase;letter-spacing:0.4px;border-bottom:1px solid var(--sf-border);}
+.sf-table td{padding:7px 10px;border-bottom:1px solid var(--sf-border);}
+.sf-table tr:last-child td{border-bottom:none;}
+.sf-table tr:hover td{background:var(--sf-blue-l);}
+.link{color:var(--sf-blue);cursor:pointer;}
+
+/* ===== PROGRESS ===== */
+.prog{background:#E5E5E4;border-radius:6px;height:6px;overflow:hidden;}
+.prog-fill{height:100%;border-radius:6px;}
+
+/* ===== KPI ROW ===== */
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px;}
+.kpi{background:white;border:1px solid var(--sf-border);border-radius:var(--radius-lg);padding:12px;text-align:center;}
+.kpi-num{font-size:22px;font-weight:700;color:var(--sf-blue);}
+.kpi-lbl{font-size:11px;color:var(--sf-muted);margin-top:2px;}
+.kpi-trend{font-size:11px;margin-top:3px;}
+
+/* ===== AGENTFORCE PANEL ===== */
+.agent-panel{background:var(--sf-white);border-top:3px solid var(--sf-blue);display:flex;flex-direction:column;height:100%;}
+.agent-hdr{background:var(--agent-bg);padding:12px 14px;display:flex;align-items:center;gap:10px;}
+.agent-hdr-icon{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.agent-hdr-title{color:white;font-size:13px;font-weight:700;}
+.agent-hdr-sub{color:rgba(255,255,255,0.7);font-size:11px;}
+.agent-body{flex:1;overflow-y:auto;padding:12px;}
+.agent-input{padding:10px 14px;border-top:1px solid var(--sf-border);background:#F8F8F8;}
+.agent-input-box{width:100%;background:white;border:1px solid var(--sf-border);border-radius:20px;padding:7px 14px;font-size:12px;color:var(--sf-text);display:flex;align-items:center;justify-content:space-between;}
+.agent-input-placeholder{color:var(--sf-muted);}
+.agent-input-send{color:var(--sf-blue);font-weight:700;font-size:16px;cursor:pointer;}
+
+.chat-msg{margin-bottom:10px;}
+.chat-bubble{border-radius:10px;padding:9px 12px;font-size:12px;line-height:1.5;max-width:90%;}
+.chat-user{background:var(--sf-blue);color:white;border-radius:10px 10px 2px 10px;margin-left:auto;width:fit-content;}
+.chat-agent{background:#F0F4FF;border:1px solid #D0DCF8;border-radius:10px 10px 10px 2px;}
+.chat-meta{font-size:10px;color:var(--sf-light);margin-top:3px;}
+.chat-meta.right{text-align:right;}
+.agent-actions{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.agent-btn{font-size:11px;padding:4px 10px;border-radius:4px;background:var(--sf-blue);color:white;border:none;cursor:pointer;font-weight:600;}
+.agent-btn-ghost{background:white;color:var(--sf-blue);border:1px solid var(--sf-blue);}
+
+/* ===== TIMELINE ===== */
+.tl-item{display:flex;gap:10px;padding:8px 0;border-bottom:1px solid var(--sf-border);align-items:flex-start;}
+.tl-item:last-child{border-bottom:none;}
+.tl-icon{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:12px;}
+.tl-body{flex:1;}
+.tl-title{font-size:12px;font-weight:700;color:var(--sf-text);}
+.tl-sub{font-size:11px;color:var(--sf-muted);margin-top:2px;}
+.tl-date{font-size:11px;color:var(--sf-light);flex-shrink:0;}
+
+/* ===== JOURNEY STEPS ===== */
+.journey{display:flex;margin-bottom:12px;}
+.jstep{flex:1;text-align:center;padding:7px 2px;font-size:10px;font-weight:700;border-right:1px solid rgba(255,255,255,0.3);position:relative;cursor:pointer;}
+.jstep:last-child{border-right:none;}
+.jstep .ji{font-size:16px;display:block;margin-bottom:3px;}
+.jstep .jlbl{display:block;}
+.jstep .jsub{font-size:9px;font-weight:400;opacity:0.8;display:block;margin-top:1px;}
+.jstep.done{background:#2E844A;color:white;}
+.jstep.active{background:var(--sf-blue);color:white;box-shadow:inset 0 -3px 0 rgba(255,255,255,0.4);}
+.jstep.pending{background:#B0ADAB;color:white;}
+.jstep.pending-light{background:#D8D8D8;color:#706E6B;}
+
+/* ===== FIELD GRID ===== */
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.fgrid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+.field label{font-size:10px;color:var(--sf-muted);font-weight:700;text-transform:uppercase;letter-spacing:0.4px;display:block;margin-bottom:2px;}
+.field .fv{font-size:13px;color:var(--sf-text);}
+.field .fv.link{color:var(--sf-blue);}
+
+/* ===== SCORE RING ===== */
+.score-ring{display:flex;align-items:center;gap:10px;}
+.ring{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;border:4px solid;}
+
+/* ===== FORM ELEMENTS ===== */
+input[type=text]{width:100%;border:1px solid var(--sf-border);border-radius:var(--radius);padding:5px 9px;font-size:12px;color:var(--sf-text);}
+select{border:1px solid var(--sf-border);border-radius:var(--radius);padding:4px 8px;font-size:12px;color:var(--sf-text);}
+.search-bar{display:flex;align-items:center;background:white;border:1px solid var(--sf-border);border-radius:var(--radius);padding:5px 10px;gap:6px;font-size:12px;color:var(--sf-muted);margin-bottom:10px;}
+
+/* ===== OMNI BAR ===== */
+.omni-bar{background:white;border-top:2px solid var(--sf-blue);padding:0 14px;height:40px;display:flex;align-items:center;gap:14px;flex-shrink:0;}
+.omni-status{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;}
+.omni-dot{width:9px;height:9px;border-radius:50%;}
+.omni-item{display:flex;align-items:center;gap:5px;background:var(--sf-blue-l);border:1px solid var(--sf-border);border-radius:var(--radius);padding:3px 10px;font-size:11px;cursor:pointer;white-space:nowrap;}
+.omni-item.hot{background:var(--sf-red-l);border-color:var(--sf-red);}
+
+/* ===== PORTAL ===== */
+.portal-hero{border-radius:var(--radius-lg) var(--radius-lg) 0 0;background:linear-gradient(135deg,#16325C 0%,#0176D3 60%,#00A1E0 100%);padding:22px 20px;color:white;}
+.portal-hero-uni{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;opacity:0.7;margin-bottom:4px;}
+.portal-hero-name{font-size:20px;font-weight:800;margin-bottom:2px;}
+.portal-hero-sub{font-size:12px;opacity:0.8;}
+
+/* ===== SLIDE NAV ===== */
+.slide-nav{background:#0C2347;padding:9px 14px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.slide-nav-center{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.slide-nav-lbl{color:white;font-size:11px;font-weight:600;}
+.slide-dots{display:flex;gap:5px;align-items:center;}
+.slide-dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.25);cursor:pointer;transition:all 0.2s;}
+.slide-dot.active{background:var(--cu-gold);width:22px;border-radius:4px;}
+.nav-btn{color:white;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);padding:5px 16px;border-radius:var(--radius);font-size:12px;cursor:pointer;font-weight:600;}
+.nav-btn:hover{background:rgba(255,255,255,0.2);}
+.nav-btn:disabled{opacity:0.3;cursor:not-allowed;}
+
+/* ===== CALLOUT ===== */
+.callout{background:#FFF3CC;border-left:3px solid var(--cu-gold);padding:8px 12px;border-radius:0 var(--radius) var(--radius) 0;font-size:12px;color:#5C4000;margin-bottom:10px;}
+
+/* ===== GRID HELPERS ===== */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+.four-col{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+
+/* ===== KANBAN ===== */
+.kanban{display:flex;gap:10px;overflow-x:auto;padding-bottom:6px;}
+.kboard{flex:0 0 160px;background:#F3F2F2;border-radius:var(--radius-lg);padding:8px;}
+.kboard-hdr{font-size:11px;font-weight:700;color:var(--sf-muted);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;display:flex;justify-content:space-between;}
+.kcard{background:white;border:1px solid var(--sf-border);border-radius:var(--radius);padding:8px;margin-bottom:6px;cursor:pointer;}
+.kcard:hover{border-color:var(--sf-blue);}
+.kcard-name{font-size:12px;font-weight:700;color:var(--sf-text);}
+.kcard-prog{font-size:11px;color:var(--sf-muted);margin-top:3px;}
+
+/* ===== CHECKLIST ===== */
+.chk-item{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--sf-border);font-size:12px;}
+.chk-item:last-child{border-bottom:none;}
+.chk-icon{width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;flex-shrink:0;}
+.chk-done{background:var(--sf-green-l);color:var(--sf-green);}
+.chk-pend{background:var(--sf-orange-l);color:var(--sf-orange);}
+.chk-miss{background:var(--sf-red-l);color:var(--sf-red);}
+
+/* ===== AUDIENCE BAR ===== */
+.aud-bar{background:#E8F4FF;border:1px solid #BDD7F5;border-radius:var(--radius);padding:6px 10px;font-size:11px;color:var(--sf-blue-d);font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:6px;}
+
+</style>
+
+<div class="shell" id="app">
+
+<!-- GLOBAL NAV -->
+<div class="gnav">
+  <div class="gnav-logo">
+    <svg class="gnav-logo-mark" viewBox="0 0 40 40" fill="none">
+      <ellipse cx="20" cy="20" rx="19" ry="19" fill="#00A1E0"/>
+      <text x="20" y="26" text-anchor="middle" fill="white" font-size="16" font-weight="900" font-family="Arial">SF</text>
+    </svg>
+    <div class="gnav-brand">
+      <span class="gnav-brand-top">Connected</span>
+      <span class="gnav-brand-bot">University</span>
+    </div>
+  </div>
+  <div class="gnav-search">🔍 <span>Search...</span></div>
+  <div class="gnav-icons" style="margin-left:auto;gap:14px;">
+    <span class="gnav-icon">★</span>
+    <span class="gnav-icon" style="font-size:10px;">⚡</span>
+    <span class="gnav-icon">⊞</span>
+    <span class="gnav-icon">?</span>
+    <span class="gnav-icon">⚙</span>
+    <span class="gnav-icon">🔔</span>
+    <div class="gnav-avatar" id="avatar-initials">AD</div>
+  </div>
+</div>
+
+<!-- APP BAR -->
+<div class="appbar" id="appbar">
+  <div class="appbar-waffle">⊞</div>
+</div>
+
+<!-- SUBHEADER -->
+<div class="subhdr" id="subhdr"></div>
+
+<!-- CONTENT -->
+<div class="content">
+  <div class="main-col" id="main-col"></div>
+  <div class="side-col" id="side-col"></div>
+</div>
+
+<!-- OMNI BAR -->
+<div class="omni-bar" id="omni-bar" style="display:none;">
+  <div class="omni-status"><div class="omni-dot" style="background:#2E844A;"></div><span style="color:#2E844A;">Available</span></div>
+  <div class="omni-item">📧 Email — Layla Hassan</div>
+  <div class="omni-item">💬 Chat — New Enquiry</div>
+  <div class="omni-item hot">📞 URGENT — Financial Aid</div>
+  <span style="font-size:11px;color:var(--sf-muted);margin-left:auto;">Omni-Channel · 3 in queue</span>
+</div>
+
+<!-- SLIDE NAV -->
+<div class="slide-nav">
+  <button class="nav-btn" id="prev-btn" onclick="go(-1)" disabled>← Back</button>
+  <div class="slide-nav-center">
+    <div class="slide-nav-lbl" id="slide-lbl"></div>
+    <div class="slide-dots" id="slide-dots"></div>
+  </div>
+  <button class="nav-btn" id="next-btn" onclick="go(1)">Next →</button>
+</div>
+</div>
+
+<script>
+const SLIDES = [
+
+/* 0 — COMMAND CENTER */
+{
+label:'Command Center — University Overview',
+app:'Education Cloud',
+appItems:['Home','Leads','Applications','Students','Alumni','Dashboards','Agentforce'],
+activeApp:'Home',
+breadcrumbs:[{t:'Home'}],
+avatar:'AD', avatarBg:'#0176D3',
+showOmni:false,
+agentRole:'University AI Assistant',
+agentGreeting:'Good morning, Ahmad. You have 12 at-risk student alerts, 3 pending admissions decisions, and 1 upcoming faculty review meeting at 2 PM. Shall I prepare your daily briefing?',
+agentActions:['Prepare Briefing','Show At-Risk Students','Open Admissions Queue'],
+main:()=>`
+<div class="callout">🎯 <strong>Guided Tour — Step 1 of 12:</strong> Welcome to the Connected University Command Center. This is the university leadership view — a single pane of glass across recruitment, admissions, student success, services, and alumni.</div>
+
+<div class="kpi-row" style="grid-template-columns:repeat(5,1fr);">
+  ${[[`4,821`,`Enrolled Students`,`↑ 12% YoY`,`#2E844A`],[`1,203`,`Open Applications`,`↑ 8% this cycle`,`#0176D3`],[`87%`,`Retention Rate`,`Target: 90%`,`#CA8501`],[`94`,`At-Risk Students`,`Needs action`,`#EA001E`],[`SAR 2.4M`,`Alumni Giving`,`↑ 22% YoY`,`#2E844A`]].map(([n,l,t,c])=>`
+  <div class="kpi"><div class="kpi-num" style="color:${c};">${n}</div><div class="kpi-lbl">${l}</div><div class="kpi-trend" style="color:${c};">${t}</div></div>`).join('')}
+</div>
+
+<div class="journey" style="border-radius:8px;overflow:hidden;">
+  <div class="jstep done"><span class="ji">📣</span><span class="jlbl">Marketing</span><span class="jsub">4,200 enquiries</span></div>
+  <div class="jstep done"><span class="ji">👤</span><span class="jlbl">Recruitment</span><span class="jsub">1,890 leads</span></div>
+  <div class="jstep active"><span class="ji">📋</span><span class="jlbl">Applications</span><span class="jsub">1,203 open</span></div>
+  <div class="jstep done"><span class="ji">🎓</span><span class="jlbl">Admissions</span><span class="jsub">820 offers</span></div>
+  <div class="jstep done"><span class="ji">📚</span><span class="jlbl">Enrolment</span><span class="jsub">4,821 students</span></div>
+  <div class="jstep pending"><span class="ji">💡</span><span class="jlbl">Engagement</span><span class="jsub">94 at-risk</span></div>
+  <div class="jstep pending"><span class="ji">🌐</span><span class="jlbl">Services</span><span class="jsub">312 cases</span></div>
+  <div class="jstep pending-light"><span class="ji">👥</span><span class="jlbl">Alumni</span><span class="jsub">12,400</span></div>
+</div>
+
+<div class="two-col">
+  <div>
+    <div class="card">
+      <div class="card-hdr">📋 Applications by Status<span class="badge badge-blue">1,203 Total</span></div>
+      <div class="card-body">
+        ${[['Under Review','487','40%','#0176D3'],['Documents Pending','234','19%','#CA8501'],['Interview Scheduled','189','16%','#9B59B6'],['Offer Issued','198','16%','#2E844A'],['Withdrawn','95','8%','#B0ADAB']].map(([l,n,p,c])=>`
+        <div style="margin-bottom:9px;">
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span>${l}</span><strong style="color:${c};">${n}</strong></div>
+          <div class="prog"><div class="prog-fill" style="width:${p};background:${c};"></div></div>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hdr">⚠️ At-Risk Alerts — Needs Action</div>
+      <div class="card-body" style="padding:0;">
+        <table class="sf-table">
+          <thead><tr><th>Student</th><th>Risk Level</th><th>Trigger</th><th>Action</th></tr></thead>
+          <tbody>
+            ${[['Khalid Al-Mansour','🔴 High','GPA below 2.0 + 3 absences','Case Opened'],['Nora Al-Rashid','🟠 Medium','Missed advisor appt.','Nudge Sent'],['Turki Al-Shehri','🔴 High','Financial hold on account','Escalated'],['Sana Al-Mutairi','🟡 Low','Drop in engagement score','Monitoring']].map(([n,r,t,a])=>`<tr><td class="link">${n}</td><td>${r}</td><td>${t}</td><td><span class="badge ${r.includes('High')?'badge-red':r.includes('Med')?'badge-orange':'badge-gold'}">${a}</span></td></tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="card">
+      <div class="card-hdr">📊 Recruitment Funnel — AY 2025</div>
+      <div class="card-body">
+        ${[['Enquiries','4,200','100%','#00A1E0'],['Leads Created','1,890','45%','#0176D3'],['Applications','1,203','29%','#9B59B6'],['Offers','820','20%','#2E844A'],['Enrolled','634','15%','#2E844A']].map(([l,n,p,c])=>`
+        <div style="margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span>${l}</span><div><strong>${n}</strong> <span style="color:var(--sf-muted);">(${p})</span></div></div>
+          <div class="prog"><div class="prog-fill" style="width:${p};background:${c};"></div></div>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hdr">⚡ Service Queue — Live<span class="badge badge-red">312 open</span></div>
+      <div class="card-body">
+        ${[['Transcript Requests','89','🟢 On SLA'],['Financial Aid Queries','67','🟠 SLA Risk'],['Visa Support Letters','45','🟢 On SLA'],['Course Withdrawal','34','🔴 SLA Breach'],['Counselling Referrals','28','🟢 On SLA'],['IT/Portal Support','49','🟢 On SLA']].map(([t,n,s])=>`
+        <div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--sf-border);font-size:12px;"><span>${t}</span><div style="display:flex;gap:8px;align-items:center;"><strong style="color:var(--sf-blue);">${n}</strong><span style="font-size:11px;">${s}</span></div></div>`).join('')}
+      </div>
+    </div>
+  </div>
+</div>
+`
+},
+
+/* 1 — MARKETING */
+{
+label:'Marketing Cloud — Campaign Management',
+app:'Marketing Cloud',
+appItems:['Overview','Campaigns','Journeys','Segments','Email Studio','Reports'],
+activeApp:'Campaigns',
+breadcrumbs:[{t:'Marketing Cloud'},{t:'Campaigns'}],
+avatar:'MM', avatarBg:'#9B59B6',
+showOmni:false,
+agentRole:'Marketing AI Assistant',
+agentGreeting:'Based on your Q1 targets, I\'ve identified an audience of 12,400 prospective students for the Undergraduate 2025 campaign. Predicted enquiry rate: 8.4%. Shall I launch the personalised journey?',
+agentActions:['Launch Journey','View Segment','Preview Email'],
+main:()=>`
+<div class="callout">📣 <strong>Step 2 — Marketing Cloud:</strong> See how the university runs multi-channel recruitment campaigns with AI audience segmentation, UTM tracking, and personalised student journeys.</div>
+
+<div class="kpi-row">
+  ${[['4,200','Enquiries This Cycle','↑ 18%','#0176D3'],['SAR 890K','Campaign Budget','68% utilised','#CA8501'],['6.8%','Enquiry Conversion','Target: 7%','#2E844A'],['SAR 212','Cost Per Enquiry','↓ 14% vs last year','#2E844A']].map(([n,l,t,c])=>`
+  <div class="kpi"><div class="kpi-num" style="color:${c};">${n}</div><div class="kpi-lbl">${l}</div><div class="kpi-trend" style="color:${c};">${t}</div></div>`).join('')}
+</div>
+
+<div class="two-col">
+  <div class="card">
+    <div class="card-hdr">🗓 Active Campaigns</div>
+    <div class="card-body" style="padding:0;">
+      <table class="sf-table">
+        <thead><tr><th>Campaign</th><th>Type</th><th>Leads</th><th>Conv.</th><th>Status</th></tr></thead>
+        <tbody>
+          ${[['Undergrad Open Day 2025','Event','342','12.4%','🟢 Active'],['STEM Outreach — Schools','Outreach','218','8.1%','🟢 Active'],['International PG — Spring','Email','891','5.2%','🟢 Active'],['WhatsApp Lead Nurture','WhatsApp','1,204','9.8%','🟢 Active'],['Google & Meta Paid','Digital','2,340','3.1%','🟢 Active'],['Agent Partner Network','B2B','456','14.2%','🟠 Paused']].map(([n,t,l,c,s])=>`<tr><td class="link">${n}</td><td><span class="badge badge-gray">${t}</span></td><td>${l}</td><td><strong style="color:#2E844A;">${c}</strong></td><td>${s}</td></tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div>
+    <div class="card" style="margin-bottom:10px;">
+      <div class="card-hdr">📡 Lead Sources — This Cycle</div>
+      <div class="card-body">
+        ${[['Digital (Google/Meta)','38%',38],['WhatsApp Inbound','22%',22],['Partner Schools','14%',14],['Open Day / Events','12%',12],['Website Organic','8%',8],['Call Centre','6%',6]].map(([l,p,v])=>`
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="flex:0 0 160px;font-size:12px;">${l}</span>
+          <div class="prog" style="flex:1;"><div class="prog-fill" style="width:${v*2.5}%;background:#0176D3;"></div></div>
+          <span style="font-size:12px;font-weight:700;min-width:34px;text-align:right;">${p}</span>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hdr">🔄 Journey Builder — Undergraduate Nurture</div>
+      <div class="card-body">
+        <div style="font-size:12px;color:var(--sf-muted);margin-bottom:8px;">Automated 8-touch personalised journey · 4,200 contacts enrolled</div>
+        ${[['Day 1','Welcome email + brochure PDF','Sent: 4,200','98%'],['Day 3','WhatsApp follow-up — open day info','Sent: 3,876','74%'],['Day 7','Programme video personalised by interest','Sent: 3,102','61%'],['Day 14','Scholarship info for high scorers','Sent: 1,890','52%'],['Day 21','Application link + deadline reminder','Sent: 1,203','31%']].map(([d,a,s,r])=>`
+        <div style="display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--sf-border);font-size:11px;">
+          <span style="background:var(--sf-blue);color:white;border-radius:12px;padding:2px 7px;font-weight:700;flex-shrink:0;">${d}</span>
+          <span style="flex:1;">${a}</span>
+          <span style="color:var(--sf-muted);">${s}</span>
+          <strong style="color:#2E844A;">${r}</strong>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>
+</div>
+`
+},
+
+/* 2 — LEAD MANAGEMENT */
+{
+label:'Lead Workspace — Recruitment Officer',
+app:'Education Cloud',
+appItems:['Home','Leads','Applications','Students','Alumni','Dashboards'],
+activeApp:'Leads',
+breadcrumbs:[{t:'Leads'},{t:'My Open Leads'}],
+avatar:'RO', avatarBg:'#00A1E0',
+showOmni:true,
+agentRole:'Recruitment Agent',
+agentGreeting:'You have 23 high-intent leads from last weekend\'s Riyadh University Fair. I\'ve scored and ranked them. Top prospect: Layla Hassan — GPA 4.9, interest: Computer Science, responded to WhatsApp within 4 mins. Shall I draft her outreach message?',
+agentActions:['Draft Outreach','Call Layla','Schedule Open Day'],
+main:()=>`
+<div class="callout">👤 <strong>Step 3 — Lead Management:</strong> Every enquiry from website, WhatsApp, fair, agent, or social media auto-creates a scored lead. Recruitment officers work from one unified workspace.</div>
+
+<div class="search-bar">🔍 Search leads... <span style="margin-left:auto;display:flex;gap:8px;"><select><option>All Stages</option></select><select><option>All Sources</option></select><button class="btn btn-prim btn-sm">+ New Lead</button></span></div>
+
+<div class="kanban">
+  ${[['New Enquiry','#B0ADAB',[['Layla Hassan','Computer Science'],['Omar Al-Hajj','Engineering'],['Reem Al-Dosari','Medicine']]],['Contacted','#00A1E0',[['Sara Al-Ghamdi','Business'],['Fahad Al-Otaibi','CS'],['Nadia Al-Shehri','Law']]],['Open Day Reg.','#9B59B6',[['Ahmed Al-Zahra','Architecture'],['Mona Al-Rashid','Pharmacy']]],['Application Started','#2E844A',[['Turki Al-Malki','Engineering'],['Lina Al-Harbi','Medicine']]],['Application Submitted','#CA8501',[['Basil Al-Aqeel','CS'],['Huda Al-Hamdan','Business']]]].map(([stage,col,leads])=>`
+  <div class="kboard">
+    <div class="kboard-hdr"><span style="color:${col};">● ${stage}</span><span style="background:${col};color:white;border-radius:10px;padding:1px 7px;">${leads.length}</span></div>
+    ${leads.map(([n,p])=>`<div class="kcard"><div class="kcard-name">${n}</div><div class="kcard-prog" style="color:var(--sf-muted);">${p}</div></div>`).join('')}
+  </div>`).join('')}
+</div>
+
+<div class="two-col">
+  <div class="card">
+    <div class="card-hdr">⭐ Top Leads — AI Ranked<span class="badge badge-purple">AI Scored</span></div>
+    <div class="card-body" style="padding:0;">
+      <table class="sf-table">
+        <thead><tr><th>Name</th><th>Programme</th><th>Source</th><th>Score</th><th>Status</th></tr></thead>
+        <tbody>
+          ${[['Layla Hassan','Computer Science','WhatsApp','97','🔥 Hot'],['Ahmed Al-Ghamdi','Engineering','Open Day','92','🔥 Hot'],['Noura Al-Zahrani','Medicine','Website','88','🟠 Warm'],['Mohammed Al-Qahtani','Business','Partner School','82','🟠 Warm'],['Lama Al-Dosari','Architecture','Social Media','74','🟡 Nurture']].map(([n,p,s,sc,st])=>`
+        <tr><td class="link">${n}</td><td>${p}</td><td>${s}</td><td><strong style="color:${+sc>90?'#EA001E':+sc>80?'#CA8501':'#2E844A'};">${sc}</strong></td><td>${st}</td></tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-hdr">📱 Activity Timeline — Layla Hassan</div>
+    <div class="card-body">
+      ${[['📧','Welcome email sent — auto journey','Agentforce','12 Jan'],['💬','WhatsApp: "When is the open day?"','Inbound','13 Jan'],['✅','Responded: Open day details + link','Auto-reply','13 Jan'],['📞','Outbound call — programme details','Recruitment Officer','15 Jan'],['📋','Open Day registration completed','Self-service portal','16 Jan'],['⭐','Lead score updated: 64 → 97','AI Scoring','16 Jan']].map(([ic,t,by,dt])=>`
+      <div class="tl-item">
+        <div class="tl-icon" style="background:var(--sf-blue-l);">${ic}</div>
+        <div class="tl-body"><div class="tl-title">${t}</div><div class="tl-sub">${by}</div></div>
+        <div class="tl-date">${dt}</div>
+      </div>`).join('')}
+    </div>
+  </div>
+</div>
+`
+},
+
+/* 3 — APPLICATION REVIEW */
+{
+label:'Admissions Console — Application Review',
+app:'Education Cloud',
+appItems:['Home','Leads','Applications','Decisions','Offers','Reports'],
+activeApp:'Applications',
+breadcrumbs:[{t:'Applications'},{t:'APP-2025-00847 — Layla Hassan'}],
+avatar:'AO', avatarBg:'#2E844A',
+showOmni:false,
+agentRole:'Admissions Agent',
+agentGreeting:'Layla Hassan\'s application is complete. AI document check: all 6 documents verified. Her predicted GPA at our university is 3.8+. I recommend a merit scholarship offer. Draft the conditional offer letter?',
+agentActions:['Draft Offer Letter','Flag for Faculty','Request Interview'],
+main:()=>`
+<div class="callout">📋 <strong>Step 4 — Admissions Review:</strong> Admissions officers see a complete application view — documents, AI eligibility check, faculty review, interview scheduling, and one-click offer generation.</div>
+
+<div class="rec-hdr">
+  <div class="rec-hdr-top">
+    <div class="rec-avatar" style="background:#0176D3;">LH</div>
+    <div style="flex:1;">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+        <div class="rec-name">Layla Hassan Al-Qahtani</div>
+        <span class="badge badge-orange">Under Review</span>
+        <span class="badge badge-purple">AI Score: 97/100</span>
+        <span class="badge badge-gold">Merit Scholarship Eligible</span>
+      </div>
+      <div class="rec-sub">APP-2025-00847 · B.Sc. Computer Science · Fall 2025 · Submitted 12 Jan 2025</div>
+    </div>
+  </div>
+  <div class="rec-highlights">
+    <div class="rec-hl"><label>High School GPA</label><div class="v green">4.92 / 5.00</div></div>
+    <div class="rec-hl"><label>SAT Score</label><div class="v">1,520</div></div>
+    <div class="rec-hl"><label>Nationality</label><div class="v">Saudi Arabian, Jeddah</div></div>
+    <div class="rec-hl"><label>Admissions Officer</label><div class="v link">Dr. Sara Al-Malik</div></div>
+    <div class="rec-hl"><label>Days in Stage</label><div class="v orange">6 days</div></div>
+    <div class="rec-hl"><label>Faculty Review</label><div class="v link">Pending — Dr. Al-Fahad</div></div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-suc">✓ Issue Conditional Offer</button>
+    <button class="btn btn-neut">📅 Schedule Interview</button>
+    <button class="btn btn-neut">📧 Request Documents</button>
+    <button class="btn btn-neut">👨‍🏫 Assign Faculty Reviewer</button>
+    <button class="btn btn-neut" style="color:#EA001E;border-color:#EA001E;">✕ Reject</button>
+  </div>
+</div>
+
+<div class="two-col">
+  <div>
+    <div class="tabs">
+      ${['Details','Documents','Eligibility','Communications'].map((t,i)=>`<div class="tab${i===0?' active':''}">${t}</div>`).join('')}
+    </div>
+    <div class="tab-content">
+      <div class="fgrid">
+        <div class="field"><label>Programme Applied</label><div class="fv">B.Sc. Computer Science</div></div>
+        <div class="field"><label>Study Mode</label><div class="fv">Full-time · On Campus</div></div>
+        <div class="field"><label>Intake</label><div class="fv">Fall 2025 — Sep 2025</div></div>
+        <div class="field"><label>Second Choice</label><div class="fv">B.Sc. Information Systems</div></div>
+        <div class="field"><label>High School</label><div class="fv">Al-Noor STEM, Jeddah</div></div>
+        <div class="field"><label>Graduation Year</label><div class="fv">2024</div></div>
+        <div class="field"><label>Personal Statement</label><div class="fv link">View Document ↗</div></div>
+        <div class="field"><label>Scholarship Interest</label><div class="fv">Yes — Merit & Need-Based</div></div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="card">
+      <div class="card-hdr">📎 Document Checklist <span class="badge badge-green">6/6 Complete</span></div>
+      <div class="card-body">
+        ${[['High School Transcripts','Verified by AI','done'],['National ID (Iqama)','Verified','done'],['Personal Statement','Reviewed','done'],['Two Reference Letters','Both received','done'],['Medical Certificate','Uploaded','done'],['Application Fee (SAR 500)','Payment confirmed','done']].map(([d,s,t])=>`
+        <div class="chk-item">
+          <div class="chk-icon ${t==='done'?'chk-done':t==='pend'?'chk-pend':'chk-miss'}">${t==='done'?'✓':t==='pend'?'⏳':'!'}</div>
+          <div style="flex:1;"><div style="font-size:12px;font-weight:600;">${d}</div><div style="font-size:11px;color:var(--sf-muted);">${s}</div></div>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>
+</div>
+`
+},
+
+/* 4 — STUDENT 360 */
+{
+label:'Student 360 — Layla Hassan (Year 2)',
+app:'Education Cloud',
+appItems:['Home','Students','Cases','Appointments','Analytics'],
+activeApp:'Students',
+breadcrumbs:[{t:'Students'},{t:'STU-2024-00123 — Layla Hassan'}],
+avatar:'LH', avatarBg:'#9B59B6',
+showOmni:false,
+agentRole:'Advisor AI Assistant',
+agentGreeting:'Layla\'s engagement score dropped 18 points this week. Her CS 301 attendance is at 58%. She missed her last advisor appointment. I recommend a proactive wellbeing check-in. Shall I send a personalised WhatsApp message and open a care plan?',
+agentActions:['Open Care Plan','Send WhatsApp','Book Appointment'],
+main:()=>`
+<div class="callout">🎓 <strong>Step 5 — Student 360:</strong> The complete student profile — academic record, engagement score, risk signals, financial status, all communication history, and AI advisor insights — in one unified view.</div>
+
+<div class="rec-hdr">
+  <div class="rec-hdr-top">
+    <div class="rec-avatar" style="background:#9B59B6;">LH</div>
+    <div style="flex:1;">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <div class="rec-name">Layla Hassan Al-Qahtani</div>
+        <span class="badge badge-green">● Enrolled · Active</span>
+        <span class="badge badge-orange">⚠ Engagement Alert</span>
+      </div>
+      <div class="rec-sub">STU-2024-00123 · B.Sc. Computer Science · Year 2 · Advisor: Dr. Reem Al-Zahrani</div>
+    </div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+      <div class="score-ring"><div style="text-align:center;"><div style="font-size:10px;color:var(--sf-muted);">Engagement</div><div class="ring" style="color:#CA8501;border-color:#CA8501;">62</div></div><div style="text-align:center;"><div style="font-size:10px;color:var(--sf-muted);">Risk Score</div><div class="ring" style="color:#EA001E;border-color:#EA001E;">34</div></div></div>
+    </div>
+  </div>
+  <div class="rec-highlights">
+    <div class="rec-hl"><label>GPA (Current)</label><div class="v orange">2.74</div></div>
+    <div class="rec-hl"><label>Credits Completed</label><div class="v">62 / 128</div></div>
+    <div class="rec-hl"><label>Attendance Rate</label><div class="v red">68%</div></div>
+    <div class="rec-hl"><label>Financial Status</label><div class="v green">Merit Scholarship · Active</div></div>
+    <div class="rec-hl"><label>Last Login (LMS)</label><div class="v orange">6 days ago</div></div>
+    <div class="rec-hl"><label>Open Cases</label><div class="v link">2 open</div></div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-prim">📅 Book Appointment</button>
+    <button class="btn btn-neut">📧 Send Message</button>
+    <button class="btn btn-neut">📋 Create Care Plan</button>
+    <button class="btn btn-neut">📊 Academic Plan</button>
+    <button class="btn btn-neut">🤖 Ask Agentforce</button>
+  </div>
+</div>
+
+<div class="two-col">
+  <div>
+    <div class="tabs">
+      ${['Academic','Care Plans','Cases','Financial','Activity'].map((t,i)=>`<div class="tab${i===0?' active':''}">${t}</div>`).join('')}
+    </div>
+    <div class="tab-content">
+      <div style="font-size:12px;font-weight:700;margin-bottom:8px;color:var(--sf-muted);">CURRENT COURSES — SPRING 2025</div>
+      <table class="sf-table" style="margin-bottom:12px;">
+        <thead><tr><th>Course</th><th>Grade</th><th>Attend.</th><th>LMS</th></tr></thead>
+        <tbody>
+          ${[['CS 301 — Algorithms','C+ (⚠)','58%','Low'],['CS 315 — Database Systems','B','82%','Medium'],['MATH 302 — Discrete Math','B-','74%','Medium'],['ENG 201 — Technical Writing','A-','91%','High'],['CS 320 — Networks','B+','85%','High']].map(([c,g,a,l])=>`<tr><td style="color:var(--sf-blue)">${c}</td><td style="color:${g.includes('⚠')?'#EA001E':g.startsWith('A')?'#2E844A':'#181818'};font-weight:700;">${g}</td><td style="color:${+a<70?'#EA001E':+a<80?'#CA8501':'#2E844A'};">${a}</td><td><span class="badge ${l==='Low'?'badge-red':l==='Medium'?'badge-orange':'badge-green'}">${l}</span></td></tr>`).join('')}
+        </tbody>
+      </table>
+      <div style="font-size:12px;font-weight:700;margin-bottom:6px;color:var(--sf-muted);">DEGREE PROGRESS</div>
+      ${[['Core CS','34/72 cr','47%','#0176D3'],['Mathematics','16/24 cr','67%','#2E844A'],['General Ed','12/20 cr','60%','#CA8501'],['Electives','0/12 cr','0%','#B0ADAB']].map(([c,p,pct,col])=>`
+      <div style="margin-bottom:8px;"><div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:3px;"><span>${c}</span><span style="color:var(--sf-muted);">${p}</span></div><div class="prog"><div class="prog-fill" style="width:${pct};background:${col};"></div></div></div>`).join('')}
+    </div>
+  </div>
+  <div>
+    <div class="card" style="margin-bottom:10px;">
+      <div class="card-hdr">🕐 Student Timeline</div>
+      <div class="card-body">
+        ${[['⚠️','Alert — Grade Concern: CS 301','System · Agentforce','2 days ago','red'],['📋','Care Plan Assigned — Academic Support','Advisor: Dr. Al-Zahrani','5 days ago','blue'],['✅','Task: Submit Housing Contract','Completed by student','1 week ago','green'],['📧','Email: Scholarship renewal reminder','Automated','2 weeks ago','blue'],['📞','Advisor Call — Semester planning','Dr. Al-Zahrani','3 weeks ago','purple']].map(([ic,t,by,dt,c])=>`
+        <div class="tl-item">
+          <div class="tl-icon" style="background:var(--sf-${c==='red'?'red-l':c==='green'?'green-l':c==='purple'?'purple-l':'blue-l'});">${ic}</div>
+          <div class="tl-body"><div class="tl-title">${t}</div><div class="tl-sub">${by}</div></div>
+          <div class="tl-date">${dt}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hdr">📅 Upcoming Actions</div>
+      <div class="card-body">
+        ${[['Advisor Appointment','Wed 22 Jan · 10:00 AM','Dr. Al-Zahrani'],['Academic Support Session','Fri 24 Jan · 2:00 PM','CS 301 Tutor'],['Scholarship Renewal Deadline','28 Jan 2025','Finance Office'],['Mid-semester exams','15–22 Feb 2025','Academic Calendar']].map(([t,d,by])=>`
+        <div style="padding:6px 0;border-bottom:1px solid var(--sf-border);font-size:12px;"><div style="font-weight:700;">${t}</div><div style="color:var(--sf-muted);font-size:11px;">${d} · ${by}</div></div>`).join('')}
+      </div>
+    </div>
+  </div>
+</div>
+`
+},
+
+/* 5 — AGENTFORCE ADVISOR */
+{
+label:'Agentforce — AI Advisor Console',
+app:'Agentforce',
+appItems:['Agent Console','Sessions','Use Cases','Analytics','Settings'],
+activeApp:'Agent Console',
+breadcrumbs:[{t:'Agentforce'},{t:'Academic Advisor Agent'}],
+avatar:'AF', avatarBg:'#1B2A6B',
+showOmni:false,
+agentRole:'Agentforce Platform',
+agentGreeting:'Agentforce Advisor is handling 847 concurrent student conversations right now. 94% resolved without human escalation. Your at-risk queue has 12 new cases. I\'ve already sent proactive nudges to 34 students flagged by early alert.',
+agentActions:['View At-Risk Queue','See All Sessions','Configure Agent'],
+main:()=>`
+<div class="callout">🤖 <strong>Step 6 — Agentforce AI:</strong> Autonomous AI agents handle student advising, admissions support, service requests, and early alert interventions 24/7 — with seamless handoff to human advisors when needed.</div>
+
+<div class="kpi-row" style="grid-template-columns:repeat(5,1fr);">
+  ${[['847','Active Sessions Now','94% AI-resolved','#0176D3'],['2.3m','Avg Response Time','vs 4hr human','#2E844A'],['91%','Student CSAT','Satisfaction score','#2E844A'],['68','Escalated Today','6% escalation rate','#CA8501'],['SAR 45','Cost Saved/Interaction','vs human handling','#9B59B6']].map(([n,l,t,c])=>`
+  <div class="kpi"><div class="kpi-num" style="color:${c};">${n}</div><div class="kpi-lbl">${l}</div><div class="kpi-trend" style="color:${c};">${t}</div></div>`).join('')}
+</div>
+
+<div class="two-col">
+  <div class="card">
+    <div class="card-hdr">⚡ Agentforce Use Cases — Education</div>
+    <div class="card-body">
+      ${[['🎓','Academic Advisor','Course selection, graduation audit, GPA monitoring','847 sessions today'],['📋','Admissions Agent','Document check, status updates, eligibility AI','234 sessions today'],['💰','Financial Aid Agent','Scholarship queries, payment plans, holds','189 sessions today'],['📅','Registration Agent','Course enrol, drop/add, waitlists, timetables','312 sessions today'],['⚠️','Early Alert Agent','At-risk detection, care plan creation, advisor nudge','34 interventions today'],['🏥','Wellbeing Agent','Counselling referrals, crisis support triage','28 sessions today'],['🎯','Career Agent','Internship matching, CV review, employer connects','67 sessions today'],['👥','Alumni Agent','Giving campaigns, event invites, mentorship pairing','145 sessions today']].map(([ic,t,d,c])=>`
+      <div style="display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--sf-border);">
+        <span style="font-size:16px;">${ic}</span>
+        <div style="flex:1;"><div style="font-size:12px;font-weight:700;">${t}</div><div style="font-size:11px;color:var(--sf-muted);">${d}</div></div>
+        <span style="font-size:11px;color:var(--sf-blue);font-weight:600;white-space:nowrap;">${c}</span>
+      </div>`).join('')}
+    </div>
+  </div>
+  <div>
+    <div class="card" style="margin-bottom:10px;">
+      <div class="card-hdr">💬 Live Session — Khalid Al-Mansour<span class="badge badge-red">At-Risk</span></div>
+      <div class="card-body" style="background:#F8F8FC;">
+        <div class="chat-msg"><div class="chat-bubble chat-agent">Hi Khalid, I noticed you missed your CS 301 lecture this week and your grade is at 58%. I'm here to help — would you like to talk about what's going on?</div><div class="chat-meta">Agentforce AI · 10:02 AM</div></div>
+        <div class="chat-msg"><div class="chat-bubble chat-user">I've been struggling with the material and I don't know where to start. I'm also behind on the assignment.</div><div class="chat-meta right">Khalid · 10:05 AM</div></div>
+        <div class="chat-msg"><div class="chat-bubble chat-agent">I understand — thank you for sharing that. Here's what I can do for you right now:<br><br>1. Book you a CS 301 tutoring session for tomorrow<br>2. Create a study plan for the upcoming exam<br>3. Connect you with your academic advisor Dr. Al-Zahrani<br><br>Shall I arrange all three?</div><div class="chat-meta">Agentforce AI · 10:05 AM</div></div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">
+          <button class="agent-btn">Yes — arrange all three</button>
+          <button class="agent-btn agent-btn-ghost">Escalate to Human</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hdr">📊 Agent Performance — Last 7 Days</div>
+      <div class="card-body">
+        <table class="sf-table">
+          <thead><tr><th>Agent Type</th><th>Volume</th><th>AI Resolved</th><th>Escalated</th></tr></thead>
+          <tbody>
+            ${[['Academic Advisor','5,234','96%','4%'],['Admissions','1,847','91%','9%'],['Financial Aid','987','88%','12%'],['Registration','2,145','99%','1%'],['Early Alert','234','78%','22%'],['Student Services','1,456','94%','6%']].map(([a,v,r,e])=>`<tr><td>${a}</td><td>${v}</td><td style="color:#2E844A;font-weight:700;">${r}</td><td style="color:${+e.replace('%','')>10?'#EA001E':'#CA8501'};font-weight:700;">${e}</td></tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+`
+},
+
+/* 6 — SERVICE CLOUD */
+{
+label:'Service Console — Student Services',
+app:'Service Cloud',
+appItems:['Console','Cases','Queue','Knowledge','Reports'],
+activeApp:'Console',
+breadcrumbs:[{t:'Service Cloud Console'},{t:'Student Services'}],
+avatar:'SS', avatarBg:'#0B827C',
+showOmni:true,
+agentRole:'Service Agent',
+agentGreeting:'Case CS-2025-4521 (Transcript Request) has breached SLA by 2 hours. I\'ve escalated it to the Records Manager and drafted the apology email to the student. Also: 3 new visa support letter requests just came in — shall I auto-generate them?',
+agentActions:['Resolve CS-4521','Auto-Generate Visa Letters','View Breach Report'],
+main:()=>`
+<div class="callout">⚡ <strong>Step 7 — Service Cloud:</strong> The student service portal, case management, SLA tracking, knowledge base, and Omni-Channel queue — all integrated with Agentforce for autonomous resolution.</div>
+
+<div class="kpi-row">
+  ${[['312','Open Cases','Across all queues','#0176D3'],['4.2hrs','Avg Handle Time','Target: 4hrs','#2E844A'],['94%','SLA Compliance','This month','#2E844A'],['91%','First Contact Resolution','↑ 6pts vs last month','#9B59B6']].map(([n,l,t,c])=>`
+  <div class="kpi"><div class="kpi-num" style="color:${c};">${n}</div><div class="kpi-lbl">${l}</div><div class="kpi-trend" style="color:${c};">${t}</div></div>`).join('')}
+</div>
+
+<div class="two-col">
+  <div class="card">
+    <div class="card-hdr">📋 Case Queue — All Open<span class="badge badge-red">312 Cases</span></div>
+    <div class="card-body" style="padding:0;">
+      <table class="sf-table">
+        <thead><tr><th>Case #</th><th>Student</th><th>Type</th><th>Priority</th><th>Status</th><th>SLA</th></tr></thead>
+        <tbody>
+          ${[['CS-4521','Layla Hassan','Transcript Request','🔴 High','In Progress','⚠ Breached'],['CS-4518','Khalid Al-Mansour','Financial Hold','🔴 High','Escalated','🔴 Breached'],['CS-4515','Noura Al-Rashid','Visa Support Letter','🟠 Medium','New','🟢 On SLA'],['CS-4509','Ahmed Al-Ghamdi','Course Withdrawal','🟠 Medium','Pending Docs','🟢 On SLA'],['CS-4504','Sara Al-Mutairi','Housing Request','🟡 Low','Under Review','🟢 On SLA'],['CS-4498','Faisal Al-Harbi','IT Portal Access','🟡 Low','Resolved','✅ Met SLA']].map(([id,st,tp,pr,s,sla])=>`<tr>
+          <td class="link">${id}</td><td>${st}</td><td>${tp}</td><td>${pr}</td>
+          <td><span class="badge ${s==='Escalated'?'badge-red':s==='In Progress'?'badge-orange':s==='Resolved'?'badge-green':'badge-gray'}">${s}</span></td>
+          <td style="font-size:11px;">${sla}</td></tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div>
+    <div class="card" style="margin-bottom:10px;">
+      <div class="card-hdr">📦 Case CS-4521 — Transcript Request</div>
+      <div class="card-body">
+        <div class="fgrid" style="margin-bottom:10px;">
+          <div class="field"><label>Student</label><div class="fv link">Layla Hassan</div></div>
+          <div class="field"><label>Programme</label><div class="fv">B.Sc. Computer Science</div></div>
+          <div class="field"><label>Request Type</label><div class="fv">Official Transcript × 3</div></div>
+          <div class="field"><label>Purpose</label><div class="fv">Graduate School Application</div></div>
+          <div class="field"><label>Channel</label><div class="fv">Student Portal</div></div>
+          <div class="field"><label>Created</label><div class="fv">18 Jan · 09:14 AM</div></div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-suc btn-sm">✓ Generate Transcript</button>
+          <button class="btn btn-neut btn-sm">📧 Update Student</button>
+          <button class="btn btn-neut btn-sm">⬆ Escalate</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hdr">📚 Knowledge Base — Top Articles</div>
+      <div class="card-body">
+        ${[['How to request an official transcript','Transcript & Records','1,240 views'],['Visa support letter — what\'s needed?','International','890 views'],['Course withdrawal process and deadlines','Registrar','756 views'],['Scholarship renewal criteria 2025','Finance','621 views'],['Counselling services — how to book','Student Wellbeing','543 views']].map(([t,cat,v])=>`
+        <div style="padding:5px 0;border-bottom:1px solid var(--sf-border);font-size:12px;"><div class="link">${t}</div><div style="font-size:11px;color:var(--sf-muted);margin-top:2px;">${cat} · ${v}</div></div>`).join('')}
+      </div>
+    </div>
+  </div>
+</div>
+`
+},
+
+/* 7 — EXPERIENCE CLOUD STUDENT PORTAL */
+{
+label:'Experience Cloud — Student Self-Service Portal',
+app:'Experience Cloud',
+appItems:['My Dashboard','My Courses','Services','Events','Alumni'],
+activeApp:'My Dashboard',
+breadcrumbs:[{t:'Student Portal'},{t:'Layla Hassan — My Dashboard'}],
+avatar:'LH', avatarBg:'#9B59B6',
+showOmni:false,
+agentRole:'Portal AI Assistant',
+agentGreeting:'Hi Layla! You have a CS 301 assignment due tomorrow and your GPA is close to the scholarship minimum. I\'ve prepared a personalised study plan and booked a tutoring slot for tonight at 7PM. Want me to notify your family contact too?',
+agentActions:['View Study Plan','See Tutoring Slot','Notify Contact'],
+main:()=>`
+<div class="callout">🌐 <strong>Step 8 — Experience Cloud Portal:</strong> A branded, self-service student portal built on Salesforce Experience Cloud — available in Arabic and English, mobile-first, with embedded Agentforce.</div>
+
+<div style="border-radius:8px;overflow:hidden;margin-bottom:12px;">
+  <div class="portal-hero">
+    <div class="portal-hero-uni">King Fahd University · Student Portal</div>
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+      <div>
+        <div class="portal-hero-name">Welcome back, Layla! 👋</div>
+        <div class="portal-hero-sub">Spring 2025 · Computer Science Year 2 · GPA: 2.74 — Action Required</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.15);border-radius:8px;padding:10px 16px;text-align:center;">
+        <div style="font-size:22px;font-weight:800;">31</div>
+        <div style="font-size:11px;opacity:0.8;">Days to Midterms</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap;">
+      ${['📋 My Applications','📚 My Courses','💰 Financial Aid','📄 Transcripts','📅 Book Appointment','🤖 Ask AI Advisor'].map(q=>`<div style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.25);border-radius:4px;padding:5px 12px;font-size:12px;cursor:pointer;">${q}</div>`).join('')}
+    </div>
+  </div>
+</div>
+
+<div class="three-col" style="margin-bottom:10px;">
+  ${[['📚','My Courses','5 enrolled · 1 alert in CS 301'],['💰','Financial Aid','Merit Scholarship · Active · Renewal due Jan 28'],['📅','Appointments','Advisor meeting Wed 10 AM · Confirmed'],['📋','My Cases','2 open · Transcript pending'],['🎓','Academic Plan','62/128 credits · On track for 2027'],['🌐','Library & LMS','Last login: 6 days ago — catch up!']].map(([ic,t,d])=>`
+  <div style="background:white;border:1px solid var(--sf-border);border-radius:8px;padding:12px;text-align:center;cursor:pointer;">
+    <div style="font-size:20px;margin-bottom:4px;">${ic}</div>
+    <div style="font-size:12px;font-weight:700;">${t}</div>
+    <div style="font-size:11px;color:var(--sf-muted);margin-top:2px;">${d}</div>
+  </div>`).join('')}
+</div>
+
+<div class="two-col">
+  <div class="card">
+    <div class="card-hdr">📆 This Week's Schedule</div>
+    <div class="card-body">
+      ${[['Sun','CS 301 · 9:00–10:30 · Room A203','⚠️ Attendance: 58%'],['Mon','CS 315 · 10:30–12:00 · Room B107',''],['Tue','CS 301 Tutorial · 2:00–3:00 · Lab 4','Booked by AI Advisor'],['Wed','Advisor Meeting · 10:00 AM · Online','⭐ Priority'],['Thu','MATH 302 · 9:00–10:30 · Room C211',''],['Thu','ENG 201 · 2:00–3:00 · Room D104','']].map(([d,c,n])=>`
+      <div style="display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--sf-border);font-size:12px;align-items:center;">
+        <span style="background:var(--sf-blue-l);color:var(--sf-blue);padding:2px 8px;border-radius:4px;font-weight:700;font-size:10px;flex:0 0 30px;text-align:center;">${d}</span>
+        <div style="flex:1;"><div>${c}</div>${n?`<div style="font-size:10px;color:${n.includes('⚠')?'#EA001E':n.includes('⭐')?'#CA8501':'#9B59B6'};">${n}</div>`:''}</div>
+      </div>`).join('')}
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-hdr">⚡ My Action Items</div>
+    <div class="card-body">
+      ${[['🔴','CS 301 Assignment — submit by tomorrow 11:59 PM','Due Tomorrow'],['🟠','Scholarship Renewal Form — deadline Jan 28','8 days'],['🟡','Sign Term Enrolment Contract','Before Jan 25'],['🟢','Transcript Request — processing (Case CS-4521)','ETA 3 days'],['🔵','Summer Research Programme — applications open','Deadline Mar 15']].map(([dot,t,d])=>`
+      <div style="display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--sf-border);font-size:12px;">
+        <span>${dot}</span><div style="flex:1;">${t}</div><span style="font-size:11px;color:var(--sf-muted);flex-shrink:0;">${d}</span>
+      </div>`).join('')}
+    </div>
+  </div>
+</div>
+`
+},
+
+/* 8 — ALUMNI 360 */
+{
+label:'Alumni Relations — Alumni 360 & Engagement',
+app:'Education Cloud',
+appItems:['Home','Alumni','Giving','Events','Mentorship','Analytics'],
+activeApp:'Alumni',
+breadcrumbs:[{t:'Alumni'},{t:'Alumni Engagement Dashboard'}],
+avatar:'AR', avatarBg:'#D4A017',
+showOmni:false,
+agentRole:'Alumni Engagement Agent',
+agentGreeting:'Annual Giving Campaign opens in 3 days. I\'ve segmented 847 high-propensity alumni in CS and Engineering (Class 2010–2018) for personalised outreach. Predicted yield: SAR 580,000. Also: 12 alumni requested mentorship matches this week.',
+agentActions:['Launch Campaign','View Segment','Match Mentors'],
+main:()=>`
+<div class="callout">👥 <strong>Step 9 — Alumni Management:</strong> The Alumni 360 profile, segmented giving campaigns, mentorship programmes, networking events, and lifelong learning — all powered by Agentforce and Marketing Cloud.</div>
+
+<div class="kpi-row" style="grid-template-columns:repeat(5,1fr);">
+  ${[['12,400','Total Alumni','Graduation 1985–2025','#0176D3'],['4,820','Engaged (Last 12m)','39% engagement rate','#2E844A'],['SAR 2.4M','Annual Giving','↑ 22% YoY','#9B59B6'],['342','Active Mentors','624 mentees matched','#CA8501'],['1,240','Event Attendees','Last alumni gala','#0B827C']].map(([n,l,t,c])=>`
+  <div class="kpi"><div class="kpi-num" style="color:${c};">${n}</div><div class="kpi-lbl">${l}</div><div class="kpi-trend" style="color:${c};">${t}</div></div>`).join('')}
+</div>
+
+<div class="two-col">
+  <div>
+    <div class="rec-hdr" style="margin-bottom:10px;">
+      <div class="rec-hdr-top">
+        <div class="rec-avatar" style="background:#D4A017;">SA</div>
+        <div style="flex:1;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <div class="rec-name">Sami Al-Harbi</div>
+            <span class="badge badge-gold">⭐ Major Donor</span>
+            <span class="badge badge-purple">Active Mentor</span>
+          </div>
+          <div class="rec-sub">B.Sc. CS 2012 · CTO, Aramco Digital · Riyadh</div>
+        </div>
+      </div>
+      <div class="rec-highlights">
+        <div class="rec-hl"><label>Lifetime Giving</label><div class="v green">SAR 145,000</div></div>
+        <div class="rec-hl"><label>Last Gift</label><div class="v">SAR 25K · Dec 2024</div></div>
+        <div class="rec-hl"><label>Mentees</label><div class="v link">3 active</div></div>
+        <div class="rec-hl"><label>Events Attended</label><div class="v">7 · Last 3 years</div></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-prim btn-sm">📧 Personalised Outreach</button>
+        <button class="btn btn-neut btn-sm">🎁 Gift Ask</button>
+        <button class="btn btn-neut btn-sm">📅 Invite to Event</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hdr">🎓 Mentorship Matches — This Month</div>
+      <div class="card-body" style="padding:0;">
+        <table class="sf-table">
+          <thead><tr><th>Mentor</th><th>Mentee</th><th>Field</th><th>Status</th></tr></thead>
+          <tbody>
+            ${[['Sami Al-Harbi','Layla Hassan','CS / AI','Active'],['Reem Al-Dosari','Ahmed Al-Ghamdi','Engineering','New Match'],['Faisal Al-Otaibi','Noura Al-Rashid','Medicine','Active'],['Nadia Al-Qahtani','Mohammed Al-Harbi','Business','Pending']].map(([m,mt,f,s])=>`<tr><td class="link">${m}</td><td>${mt}</td><td>${f}</td><td><span class="badge ${s==='Active'?'badge-green':s==='New Match'?'badge-blue':'badge-orange'}">${s}</span></td></tr>`).join('')}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="card" style="margin-bottom:10px;">
+      <div class="card-hdr">💰 Active Giving Campaigns</div>
+      <div class="card-body">
+        ${[['Annual Endowment 2025','SAR 680K / SAR 1M','68%','#0176D3'],['Women in STEM Scholarships','SAR 267K / SAR 300K','89%','#2E844A'],['CS Lab Upgrade Fund','SAR 215K / SAR 500K','43%','#9B59B6'],['Alumni Mentorship Fund','SAR 89K / SAR 150K','59%','#CA8501']].map(([c,p,pct,col])=>`
+        <div style="margin-bottom:10px;">
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span style="font-weight:700;">${c}</span><strong style="color:${col};">${pct}</strong></div>
+          <div class="prog"><div class="prog-fill" style="width:${pct};background:${col};"></div></div>
+          <div style="font-size:11px;color:var(--sf-muted);margin-top:2px;">${p}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hdr">📅 Upcoming Alumni Events</div>
+      <div class="card-body">
+        ${[['Feb 20','Annual Gala — Riyadh Ritz Carlton','650 RSVPs'],['Mar 5','CS Alumni Networking Night','340 registered'],['Apr 12','Mentorship Launch Day — Campus','120 pairs'],['May 1','Graduation Ceremony — All Alumni Invited','Announcement'],['Jun 15','Executive Education Info Session','Lifelong Learning']].map(([d,e,n])=>`
+        <div style="display:flex;gap:10px;padding:5px 0;border-bottom:1px solid var(--sf-border);font-size:12px;align-items:center;">
+          <span style="background:var(--cu-gold-l);color:#7A5800;padding:2px 8px;border-radius:4px;font-weight:700;font-size:10px;flex:0 0 44px;text-align:center;">${d}</span>
+          <div style="flex:1;font-weight:600;">${e}</div>
+          <span style="font-size:11px;color:var(--sf-muted);">${n}</span>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>
+</div>
+`
+},
+
+/* 9 — OMNICHANNEL */
+{
+label:'Omni-Channel — Unified Communication Hub',
+app:'Service Cloud',
+appItems:['Service Console','Queue','Channels','Flow Builder','Analytics'],
+activeApp:'Queue',
+breadcrumbs:[{t:'Service Cloud'},{t:'Omni-Channel Queue'}],
+avatar:'SS', avatarBg:'#0B827C',
+showOmni:true,
+agentRole:'Omni-Channel Routing Agent',
+agentGreeting:'Current queue: 42 items across 6 channels. WhatsApp backlog is 18 items — 12 are routine registration queries that Agentforce can handle. Shall I auto-route those to the AI agent and free up your advisors for complex cases?',
+agentActions:['Auto-Route to AI','See Full Queue','View SLA Report'],
+main:()=>`
+<div class="callout">📡 <strong>Step 10 — Omni-Channel:</strong> Every student interaction — WhatsApp, email, chat, voice, portal — routes intelligently to the right advisor or AI agent. One queue, one console, full history.</div>
+
+<div class="kpi-row">
+  ${[['42','Items in Queue','6 channels','#0176D3'],['1m 12s','Avg Wait Time','SLA: < 3 mins','#2E844A'],['8','Advisors Online','2 on break','#CA8501'],['94%','First Contact Resolution','↑ 6pts this month','#2E844A']].map(([n,l,t,c])=>`
+  <div class="kpi"><div class="kpi-num" style="color:${c};">${n}</div><div class="kpi-lbl">${l}</div><div class="kpi-trend" style="color:${c};">${t}</div></div>`).join('')}
+</div>
+
+<div class="two-col">
+  <div class="card">
+    <div class="card-hdr">📬 Live Queue — All Channels</div>
+    <div class="card-body" style="padding:0;">
+      <table class="sf-table">
+        <thead><tr><th>Channel</th><th>Student</th><th>Topic</th><th>Wait</th><th>Routed To</th></tr></thead>
+        <tbody>
+          ${[['📧 Email','Layla Hassan','Scholarship renewal query','—','Khalid Ibrahim'],['💬 Web Chat','New Visitor','Application process','0:42','AI Agent'],['📱 WhatsApp','Faisal Al-Otaibi','Registration help','1:05','AI Agent'],['📞 Voice','Noura Al-Zahrani','URGENT: Financial hold','0:18','Sara Al-Malik'],['🖥 Portal','Ahmed Al-Ghamdi','Transcript request','—','Auto-case'],['📧 Email','Tariq Hamdan','Course withdrawal','—','AI Agent'],['💬 Chat','International Student','Visa support letter','1:22','Int\'l Office']].map(([ch,st,tp,w,ag])=>`<tr>
+          <td>${ch}</td><td class="link">${st}</td><td>${tp}</td><td>${w}</td>
+          <td style="font-size:11px;color:${ag.includes('AI')?'#9B59B6':ag.includes('Sara')?'#2E844A':'var(--sf-blue)'};">${ag}</td></tr>`).join('')}
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <div>
+    <div class="card" style="margin-bottom:10px;">
+      <div class="card-hdr">📊 Channel Distribution Today</div>
+      <div class="card-body">
+        ${[['📧 Email','34%',34,'#0176D3'],['💬 Web Chat','28%',28,'#9B59B6'],['📱 WhatsApp','22%',22,'#2E844A'],['📞 Voice','10%',10,'#CA8501'],['🖥 Portal (Self-Svc)','6%',6,'#0B827C']].map(([l,p,v,c])=>`
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="flex:0 0 145px;font-size:12px;">${l}</span>
+          <div class="prog" style="flex:1;"><div class="prog-fill" style="width:${v*2.5}%;background:${c};"></div></div>
+          <span style="font-weight:700;min-width:34px;text-align:right;font-size:12px;">${p}</span>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hdr">⚡ Flow Automation — Active Journeys</div>
+      <div class="card-body">
+        ${[['Application Received → Welcome + Portal Access','1,203 enrolled','Active'],['Missing Docs → WhatsApp reminder every 3 days','89 triggered','Active'],['Low GPA → Advisor case + student email','34 triggered','Active'],['SLA Breach → Manager escalation + apology email','12 triggered','Active'],['Graduation Audit → Checklist + advisor nudge','67 triggered','Active'],['Alumni Onboarding → LinkedIn + event invite','214 triggered','Active']].map(([f,c,s])=>`
+        <div style="padding:6px 0;border-bottom:1px solid var(--sf-border);font-size:11px;"><div style="font-weight:700;color:var(--sf-text);margin-bottom:2px;">⚡ ${f}</div><div style="display:flex;gap:8px;"><span class="badge badge-green">${s}</span><span style="color:var(--sf-muted);">${c}</span></div></div>`).join('')}
+      </div>
+    </div>
+  </div>
+</div>
+`
+},
+
+/* 10 — ANALYTICS */
+{
+label:'Executive Analytics — Tableau Dashboards',
+app:'Tableau / CRM Analytics',
+appItems:['Overview','Recruitment','Admissions','Student Success','Alumni','Integration'],
+activeApp:'Overview',
+breadcrumbs:[{t:'Analytics'},{t:'Executive Dashboard — University Leadership'}],
+avatar:'AD', avatarBg:'#1B2A6B',
+showOmni:false,
+agentRole:'Executive Intelligence Agent',
+agentGreeting:'Good afternoon, Vice Rector. Your Q1 enrolment target is tracking at 94% — you\'ll need 38 more confirmations before Feb 28. Three programmes are outperforming: CS (+18%), Engineering (+14%), Medicine (+11%). Want a full forecast report?',
+agentActions:['Generate Forecast','Export to PDF','Share with Board'],
+main:()=>`
+<div class="callout">📊 <strong>Step 11 — Analytics & Tableau:</strong> University leadership gets real-time visibility across every dimension — recruitment funnel, student success, service performance, and alumni engagement — in one executive dashboard.</div>
+
+<div class="kpi-row" style="grid-template-columns:repeat(5,1fr);">
+  ${[['4,821','Enrolled Students','Target: 5,000 (96%)','#0176D3'],['87%','Retention Rate','Target: 90%','#CA8501'],['3.42','Avg University GPA','↑ 0.08 vs last yr','#2E844A'],['94%','Alumni Employment','Within 6 months','#9B59B6'],['91%','Student Satisfaction','CSAT · Top Quartile','#0B827C']].map(([n,l,t,c])=>`
+  <div class="kpi"><div class="kpi-num" style="color:${c};">${n}</div><div class="kpi-lbl">${l}</div><div class="kpi-trend" style="color:${c};">${t}</div></div>`).join('')}
+</div>
+
+<div class="two-col">
+  <div>
+    <div class="card" style="margin-bottom:10px;">
+      <div class="card-hdr">📈 Enrolment by College — AY 2025</div>
+      <div class="card-body">
+        ${[['College of Computing','1,234','26%','#0176D3'],['College of Engineering','1,089','23%','#00A1E0'],['College of Business','987','20%','#9B59B6'],['College of Medicine','645','13%','#2E844A'],['College of Sciences','521','11%','#CA8501'],['Other Colleges','345','7%','#B0ADAB']].map(([c,n,p,col])=>`
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:9px;">
+          <span style="flex:0 0 165px;font-size:12px;font-weight:600;">${c}</span>
+          <div class="prog" style="flex:1;"><div class="prog-fill" style="width:${parseFloat(p)*3.5}%;background:${col};"></div></div>
+          <span style="font-weight:700;min-width:40px;text-align:right;font-size:12px;">${n}</span>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hdr">⚠️ Retention Risk Analysis</div>
+      <div class="card-body">
+        ${[['On Track (GPA ≥ 3.0)','3,784','78%','#2E844A'],['Monitor (GPA 2.0–2.9)','721','15%','#CA8501'],['At-Risk (GPA below 2.0)','198','4%','#EA001E'],['Academic Probation','118','2%','#EA001E'],['Academic Warning','—','1%','#B0ADAB']].map(([l,n,p,c])=>`
+        <div style="margin-bottom:9px;"><div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:3px;"><span>${l}</span><span><strong style="color:${c};">${n}</strong> <span style="color:var(--sf-muted);">(${p})</span></span></div><div class="prog"><div class="prog-fill" style="width:${p};background:${c};"></div></div></div>`).join('')}
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="card" style="margin-bottom:10px;">
+      <div class="card-hdr">🤖 Agentforce Impact — This Year</div>
+      <div class="card-body">
+        ${[['Student queries resolved by AI','94%','Target: 85%','#2E844A'],['Advisor hours saved per week','320 hrs','20 FTE equivalent','#0176D3'],['Early alert interventions','156 students','Prevented withdrawals','#9B59B6'],['Avg AI response time','2.3 mins','vs 4 hrs human','#2E844A'],['Student CSAT (AI channels)','91%','vs 88% human','#0B827C'],['Cost per interaction saved','SAR 45','SAR 420K total saving','#CA8501']].map(([m,v,d,c])=>`
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--sf-border);font-size:12px;">
+          <span>${m}</span><div style="text-align:right;"><div style="font-weight:700;color:${c};">${v}</div><div style="font-size:10px;color:var(--sf-muted);">${d}</div></div>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hdr">⚡ Omni-Channel SLA — Monthly</div>
+      <div class="card-body">
+        ${[['Email','98%','< 4hrs','#2E844A'],['Web Chat','99%','< 2 mins','#2E844A'],['WhatsApp','97%','< 2hrs','#2E844A'],['Voice','96%','< 3 min wait','#2E844A'],['Portal AI','100%','Instant','#0176D3']].map(([ch,pct,sla,c])=>`
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
+          <span style="flex:0 0 80px;font-size:12px;">${ch}</span>
+          <div class="prog" style="flex:1;"><div class="prog-fill" style="width:${pct};background:${c};"></div></div>
+          <span style="font-weight:700;color:${c};min-width:36px;font-size:12px;">${pct}</span>
+          <span style="font-size:11px;color:var(--sf-muted);min-width:70px;">${sla}</span>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>
+</div>
+`
+},
+
+/* 11 — INTEGRATION + WHY SF */
+{
+label:'Integration Architecture & Business Value',
+app:'Education Cloud',
+appItems:['Architecture','Integration','MuleSoft','Data Cloud','Why Salesforce'],
+activeApp:'Architecture',
+breadcrumbs:[{t:'Platform'},{t:'Integration Architecture & ROI Summary'}],
+avatar:'IT', avatarBg:'#0B827C',
+showOmni:false,
+agentRole:'Solution Architect Agent',
+agentGreeting:'The Salesforce Education Cloud architecture is fully designed for your university. MuleSoft connects your SIS, ERP, LMS, and payment gateway. Data Cloud unifies all student data for real-time 360 profiles. Implementation estimate: 16 weeks to go-live.',
+agentActions:['View Architecture','Download Roadmap','Schedule Deep Dive'],
+main:()=>`
+<div class="callout">🏗 <strong>Step 12 — Platform Architecture & ROI:</strong> How Salesforce connects to your existing SIS, LMS, ERP, and all systems — and the measurable business outcomes this platform delivers for your university.</div>
+
+<div class="card" style="margin-bottom:12px;">
+  <div class="card-hdr">🔗 Integration Architecture — Salesforce Education Cloud</div>
+  <div class="card-body">
+    <div style="background:var(--sf-blue-ll);border:1px solid #B5D4F4;border-radius:8px;padding:12px;margin-bottom:12px;">
+      <div style="font-size:12px;font-weight:700;color:var(--sf-blue-d);margin-bottom:8px;text-align:center;">SALESFORCE PLATFORM — Engagement, Journeys, Service, AI, 360 Visibility</div>
+      <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:10px;">
+        ${['Education Cloud','Sales Cloud','Service Cloud','Marketing Cloud','Experience Cloud','Agentforce'].map(p=>`<div style="background:var(--sf-blue);color:white;border-radius:6px;padding:7px;text-align:center;font-size:11px;font-weight:700;">${p}</div>`).join('')}
+      </div>
+      <div style="text-align:center;font-size:12px;color:var(--sf-blue-d);margin-bottom:8px;">↕ MuleSoft Integration Platform + Data Cloud (Real-time Unification)</div>
+      <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:8px;">
+        ${[['SIS (Banner / Oracle)','System of Record — Academic Data'],['LMS (Blackboard)','Course Activity & Grades'],['ERP / Finance','Tuition, Scholarships, Payroll'],['Payment Gateway','Online Payments & Receipts'],['Microsoft 365','Email & Calendar Sync'],['WhatsApp / SMS','Communication Channels'],['Telephony / CTI','Voice & Call Logging'],['Identity / Auth','SSO & Student ID'],['Document Mgmt','Contracts & Certificates'],['Data Warehouse','Historical Reporting'],['Mobile App','Student App Push Notifications'],['Third-party Tools','Library, Sports, Transport']].map(([s,d])=>`<div style="background:white;border:1px solid var(--sf-border);border-radius:6px;padding:7px;text-align:center;"><div style="font-size:11px;font-weight:700;">${s}</div><div style="font-size:9px;color:var(--sf-muted);margin-top:2px;">${d}</div></div>`).join('')}
+      </div>
+    </div>
+    <div style="font-size:11px;color:var(--sf-muted);text-align:center;">SIS remains the system of record for academic data. Salesforce manages engagement, journeys, service, communication, and 360 visibility.</div>
+  </div>
+</div>
+
+<div class="two-col">
+  <div class="card">
+    <div class="card-hdr">📈 Business Outcomes — By Module</div>
+    <div class="card-body">
+      ${[['Marketing','↑ 25% enquiry volume · ↓ 18% cost per enquiry · Full ROI attribution'],['Recruitment','↑ 18% lead-to-application conversion · 40% fewer manual follow-ups'],['Admissions','↓ 60% processing time · ↑ 15% offer acceptance rate'],['Student Success','↓ 28% at-risk withdrawals · ↑ 12% retention rate'],['Student Services','↑ 94% SLA compliance · ↓ 40% case handle time'],['Alumni & Giving','↑ 22% annual giving · ↑ 39% alumni engagement rate'],['Agentforce AI','94% queries resolved by AI · SAR 420K saved annually'],['Leadership','Real-time executive dashboards · Unified data across all departments']].map(([m,o])=>`
+      <div style="padding:6px 0;border-bottom:1px solid var(--sf-border);font-size:12px;"><div style="font-weight:700;color:var(--sf-blue);">✓ ${m}</div><div style="color:var(--sf-muted);font-size:11px;margin-top:2px;">${o}</div></div>`).join('')}
+    </div>
+  </div>
+  <div>
+    <div class="card" style="margin-bottom:10px;">
+      <div class="card-hdr" style="background:var(--sf-blue);color:white;border-radius:8px 8px 0 0;">🇸🇦 Why Salesforce for KSA Universities</div>
+      <div class="card-body">
+        ${[['🔒','PDPL Compliant','Saudi data protection regulation ready'],['🗄','KSA Data Residency','Data stays in Kingdom of Saudi Arabia'],['🌐','Arabic Language Support','Full RTL Arabic UI for students & staff'],['⚡','16-Week Go-Live','Pre-built Education Cloud accelerators'],['📱','Mobile-First','Arabic + English student mobile experience'],['🤖','Agentforce Arabic','AI advisor in Arabic for Saudi students'],['🏛','MOE Integration','Connects with Ministry of Education portals'],['🎓','NCAAA Ready','Accreditation reporting dashboards built-in']].map(([ic,t,d])=>`
+        <div style="display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--sf-border);">
+          <span style="font-size:15px;">${ic}</span>
+          <div><div style="font-size:12px;font-weight:700;">${t}</div><div style="font-size:11px;color:var(--sf-muted);">${d}</div></div>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-hdr">🚀 Suggested Implementation Roadmap</div>
+      <div class="card-body">
+        ${[['Phase 1 — Weeks 1–4','Foundation','CRM setup, data migration, SIS integration, user training'],['Phase 2 — Weeks 5–10','Core Modules','Admissions, Student 360, Case Management, Portal'],['Phase 3 — Weeks 11–14','AI & Automation','Agentforce, Flow Builder, Marketing Cloud journeys'],['Phase 4 — Weeks 15–16','Go-Live & Analytics','UAT, training, dashboards, alumni module']].map(([p,t,d])=>`
+        <div style="padding:6px 0;border-bottom:1px solid var(--sf-border);font-size:12px;">
+          <div style="display:flex;gap:6px;align-items:center;margin-bottom:2px;"><span class="badge badge-blue">${p}</span><strong>${t}</strong></div>
+          <div style="font-size:11px;color:var(--sf-muted);">${d}</div>
+        </div>`).join('')}
+      </div>
+    </div>
+  </div>
+</div>
+`
+}
+
+];
+
+let cur = 0;
+
+function render() {
+  const s = SLIDES[cur];
+
+  // Avatar
+  document.getElementById('avatar-initials').textContent = s.avatar;
+  document.getElementById('avatar-initials').style.background = s.avatarBg;
+
+  // App bar
+  const ab = document.getElementById('appbar');
+  ab.innerHTML = `<div class="appbar-waffle">⊞</div>` +
+    s.appItems.map(a => `<div class="appbar-item${a===s.activeApp?' active':''}">${a}</div>`).join('');
+
+  // Breadcrumbs
+  const sb = document.getElementById('subhdr');
+  sb.innerHTML = s.breadcrumbs.map((b,i) => (i>0?`<span class="breadcrumb-sep">›</span>`:'')+`<span class="${i===s.breadcrumbs.length-1?'':'breadcrumb'}">${b.t}</span>`).join('');
+
+  // Omni bar
+  document.getElementById('omni-bar').style.display = s.showOmni ? 'flex' : 'none';
+
+  // Main content
+  document.getElementById('main-col').innerHTML = s.main();
+
+  // Side col — Agentforce panel
+  document.getElementById('side-col').innerHTML = `
+    <div class="agent-panel" style="height:100%;display:flex;flex-direction:column;">
+      <div class="agent-hdr">
+        <div class="agent-hdr-icon">✦</div>
+        <div>
+          <div class="agent-hdr-title">Agentforce</div>
+          <div class="agent-hdr-sub">${s.agentRole}</div>
+        </div>
+      </div>
+      <div class="agent-body" style="flex:1;overflow-y:auto;padding:12px;">
+        <div style="margin-bottom:10px;">
+          <div class="chat-bubble chat-agent">${s.agentGreeting}</div>
+          <div class="chat-meta">Agentforce AI · Just now</div>
+        </div>
+        <div class="agent-actions">${s.agentActions.map(a=>`<button class="agent-btn">${a}</button>`).join('')}</div>
+        <div style="margin-top:16px;">
+          <div style="font-size:10px;color:var(--sf-muted);font-weight:700;text-transform:uppercase;letter-spacing:0.5px;margin-bottom:8px;">SUGGESTED PROMPTS</div>
+          ${['Show me today\'s summary','Draft a message to this student','What are my priorities?'].map(p=>`<div style="background:var(--sf-blue-l);border:1px solid #B5D4F4;border-radius:4px;padding:6px 10px;font-size:11px;color:var(--sf-blue);margin-bottom:6px;cursor:pointer;">↗ ${p}</div>`).join('')}
+        </div>
+      </div>
+      <div class="agent-input">
+        <div class="agent-input-box">
+          <span class="agent-input-placeholder">Describe your task or ask a question...</span>
+          <span class="agent-input-send">▶</span>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Slide nav
+  document.getElementById('slide-lbl').textContent = `${cur+1} / ${SLIDES.length} — ${s.label}`;
+  const dots = document.getElementById('slide-dots');
+  dots.innerHTML = SLIDES.map((_,i) => `<div class="slide-dot${i===cur?' active':''}" onclick="go2(${i})"></div>`).join('');
+  document.getElementById('prev-btn').disabled = cur === 0;
+  document.getElementById('next-btn').disabled = cur === SLIDES.length - 1;
+  document.getElementById('next-btn').textContent = cur === SLIDES.length - 1 ? '✓ Done' : 'Next →';
+
+  document.getElementById('main-col').scrollTop = 0;
+}
+
+function go(d) { if(cur+d>=0&&cur+d<SLIDES.length){cur+=d;render();} }
+function go2(i) { cur=i; render(); }
+render();
+</script>
